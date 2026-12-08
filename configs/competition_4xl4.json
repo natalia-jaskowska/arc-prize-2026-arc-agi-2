@@ -1,0 +1,231 @@
+{
+        "experiment": "v1000_C8_A",
+        "tags": [
+                "C8_then_A",
+                "v303_engine",
+                "256k",
+                "4xL4"
+        ],
+        "serving": {
+                "python": "python",
+                "served_model_name": "reap50-w3a16",
+                "host": "127.0.0.1",
+                "port": 8018,
+                "tensor_parallel_size": 4,
+                "pipeline_parallel_size": 1,
+                "max_num_seqs": 240,
+                "max_model_len": 262144,
+                "gpu_memory_utilization": 0.88,
+                "dtype": "bfloat16",
+                "quantization": "inc",
+                "moe_backend": "humming",
+                "linear_backend": "auto",
+                "speculative_config": null,
+                "kv_cache_dtype": "int4_qsa_affine_group64",
+                "attention_config": {
+                        "indexer_kv_dtype": "int4_qsa_affine_group64"
+                },
+                "engram_config": {
+                        "cpu_offload": true
+                },
+                "enable_prefix_caching": false,
+                "mamba_cache_mode": "none",
+                "mamba_ssm_cache_dtype": "bfloat16",
+                "enable_chunked_prefill": true,
+                "max_num_batched_tokens": 512,
+                "compilation_config": {
+                        "cudagraph_mode": "FULL_AND_PIECEWISE",
+                        "cudagraph_capture_sizes": [
+                                4,
+                                8,
+                                12,
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                48,
+                                56,
+                                64,
+                                72,
+                                80,
+                                88,
+                                96,
+                                100,
+                                112,
+                                128,
+                                144,
+                                150,
+                                160,
+                                176,
+                                192,
+                                208,
+                                224,
+                                239,
+                                240,
+                                256,
+                                384,
+                                512
+                        ],
+                        "max_cudagraph_capture_size": 512
+                },
+                "generation_config": "vllm",
+                "reasoning_parser": "qwen3",
+                "tool_call_parser": "qwen3_xml",
+                "enable_auto_tool_choice": true,
+                "enable_scale_out": true,
+                "limit_mm_per_prompt": {
+                        "image": 24,
+                        "video": 0
+                },
+                "mm_processor_kwargs": {
+                        "min_pixels": 65536,
+                        "max_pixels": 65536
+                },
+                "enable_task_slots": true,
+                "cpu_vision": true,
+                "task_slot_kv_offload": "none",
+                "slot_eviction": {
+                        "environment": {
+                                "SLOT_DYNAMIC": 1,
+                                "SLOT_VERIFY_TRANSFERS": 0,
+                                "SLOT_TRANSFER_CHUNK_BYTES": 16777216,
+                                "SLOT_CPU_BACKING_BYTES_PER_RANK": 0,
+                                "SLOT_EVICTION_RESERVE_BLOCKS": 0,
+                                "SLOT_RESTORE_GROWTH_TOKENS": 4096,
+                                "PYTORCH_ALLOC_CONF": "pinned_max_round_threshold_mb:1024"
+                        },
+                        "restoration_policy": "capacity_based",
+                        "ready_selection": "longest_ready_that_fits_with_age_priority",
+                        "starvation_policy": "record_wait_and_bypasses"
+                },
+                "max_tasks": 240,
+                "enable_expert_parallel": true,
+                "expert_placement_strategy": "round_robin",
+                "dense_fp8": false,
+                "kv_cache_memory_bytes": 8647401472,
+                "hc_fp8": false,
+                "lm_head_fp8": false,
+                "embed_cpu": false,
+                "dual_moe_overlap": false,
+                "dual_moe_first_rows": 32
+        },
+        "harness": {
+                "observations": {
+                        "ascii": false,
+                        "png": true,
+                        "png_layout": "legacy",
+                        "cells_per_visual_token": 4
+                },
+                "submission": {
+                        "mode": "direct_with_transforms"
+                },
+                "attempt_protocol": {
+                        "mode": "single"
+                },
+                "budget": {
+                        "total_tokens": 262144
+                },
+                "compaction": {
+                        "trigger_tokens": null,
+                        "summary_max_tokens": 16384,
+                        "max_retries": 2
+                },
+                "tool_timeout_seconds": 60,
+                "validation_timeout_seconds": 60,
+                "tool_output_chars": 1000,
+                "reasoning_effort": "xhigh",
+                "temperature": 1.0,
+                "top_p": 0.95,
+                "top_k": 20,
+                "seed": 314,
+                "conversation_strategy": "task_slots",
+                "max_model_len": 262144,
+                "prompting": {
+                        "chat_template": "data/flash_context/original_png_128k_seed1_codex50_v1/chat_template.jinja",
+                        "enable_thinking": true,
+                        "preserve_thinking": true,
+                        "reasoning_effort": "xhigh"
+                },
+                "thinking_token_budget": 8192
+        },
+        "run": {
+                "wall_seconds": 43200,
+                "saving_margin_seconds": 60,
+                "stop_new_tasks_before_deadline_seconds": 3600
+        },
+        "notebook_validation": {
+                "mode": "full_task_validation",
+                "task_manifest": "task_manifest.json",
+                "expected_tasks": 240,
+                "expected_test_inputs": 344,
+                "solving_seconds": 43200
+        },
+        "multi_pass": {
+                "enabled": true,
+                "passes": [
+                        {
+                                "pass_number": 1,
+                                "harness": "C8",
+                                "total_context_tokens": 262144,
+                                "thinking_token_budget": 8192
+                        },
+                        {
+                                "pass_number": 2,
+                                "harness": "A",
+                                "total_context_tokens": 262144,
+                                "thinking_token_budget": null
+                        }
+                ],
+                "queue_order": "all_initial_C8_then_A_in_C8_completion_order",
+                "same_task_pass_overlap": false,
+                "A_requires_C8_terminal": true,
+                "A_answer_dependent": false,
+                "initial_active_limit": 240,
+                "steady_active_limit": 100,
+                "slots_shared_across_all_passes": true
+        },
+        "voting": {
+                "candidates_selected_per_test_query": 2,
+                "vote_unit": "one support vote per distinct grid per pass",
+                "duplicate_grids_within_pass_count_once": true,
+                "revisions_replace_previous_slot_candidates": true,
+                "ranking": [
+                        "distinct_pass_support_descending",
+                        "attempt_1_support_descending",
+                        "earlier_pass_then_slot"
+                ],
+                "answer_access": false
+        },
+        "submission": {
+                "path": "submission.json",
+                "update_after": "each completed tool call and automatic validation",
+                "candidate_source": "C8 saved grids and A test_out, including partial results; no accepted-program fill",
+                "read_partial_file_writes": false,
+                "lock_path": "submission.lock",
+                "lock_scope": "candidate merge, vote and submission commit",
+                "atomic_replace": true,
+                "flush_before_replace": true,
+                "preserve_last_valid_submission": true,
+                "retry_failed_writes_without_stopping_solving": true
+        },
+        "admission": {
+                "deadline_basis": "notebook launch, including startup",
+                "stop_new_attempts_elapsed_seconds": 39600,
+                "interrupt_active_attempts_at_admission_cutoff": false,
+                "allow_existing_slot_operations_after_cutoff": true,
+                "refill_slots_after_cutoff": false,
+                "exit_when_closed_and_active_attempts_drained": true,
+                "report_unstarted_job_ids": true
+        },
+        "shutdown": {
+                "stop_solving_elapsed_seconds": 43140,
+                "finish_allowance_seconds": 60,
+                "mode": "bounded fast exit; stop owned solver and server workers",
+                "preserve_last_committed_submission": true,
+                "skip_optional_plotting_and_trace_export": true,
+                "notebook_parent_exits_normally": true
+        }
+}

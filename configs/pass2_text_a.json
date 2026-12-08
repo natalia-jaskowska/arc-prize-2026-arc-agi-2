@@ -1,0 +1,38 @@
+{
+  "name": "pass2_a_text",
+  "description": "Pass 2 (A): Up to 4 training pairs in text, test inputs & remaining pairs via persistent Python sandbox, medium effort, uncapped thinking, 64 turns, 1 candidate per test input.",
+  "observations": {
+    "prompt_grid_mode": "training_only",
+    "prompt_train_pairs": 4,
+    "png": false
+  },
+  "submission": {
+    "mode": "python_test_out",
+    "max_candidates_per_query": 1
+  },
+  "budget": {
+    "total_tokens": 262144,
+    "thinking_token_budget": null,
+    "show_remaining_tokens": false,
+    "max_turns": 64
+  },
+  "sampling": {
+    "reasoning_effort": "medium",
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "top_k": -1,
+    "seed": 314
+  },
+  "tools": {
+    "enabled": ["python"],
+    "tool_timeout_seconds": 30,
+    "tool_output_chars": 32000,
+    "auto_train_pair_check": false
+  },
+  "prompting": {
+    "chat_template": "configs/chat_template.jinja",
+    "enable_thinking": true,
+    "preserve_thinking": true,
+    "system_prompt_file": "prompts/pass2_a_system.md"
+  }
+}

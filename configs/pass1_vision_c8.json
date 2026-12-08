@@ -1,0 +1,42 @@
+{
+  "name": "pass1_c8_vision",
+  "description": "Pass 1 (C8): PNG-only prompt observations (65,536px / 64 visual tokens), xhigh reasoning effort, 8,192-token thinking cap per turn, multi-tool workspace with automatic train-pair verification.",
+  "observations": {
+    "ascii": false,
+    "png": true,
+    "png_layout": "legacy",
+    "cells_per_visual_token": 4,
+    "min_pixels": 65536,
+    "max_pixels": 65536,
+    "max_images_per_prompt": 24
+  },
+  "submission": {
+    "mode": "direct_with_transforms",
+    "max_candidates_per_query": 2
+  },
+  "budget": {
+    "total_tokens": 262144,
+    "thinking_token_budget": 8192,
+    "show_remaining_tokens": true,
+    "max_turns": null
+  },
+  "sampling": {
+    "reasoning_effort": "xhigh",
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 314
+  },
+  "tools": {
+    "enabled": ["python", "read", "write", "edit", "terminal"],
+    "tool_timeout_seconds": 60,
+    "validation_timeout_seconds": 60,
+    "tool_output_chars": 1000,
+    "auto_train_pair_check": true
+  },
+  "prompting": {
+    "chat_template": "configs/chat_template.jinja",
+    "enable_thinking": true,
+    "preserve_thinking": true
+  }
+}
